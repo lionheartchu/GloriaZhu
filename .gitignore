@@ -11,3 +11,16 @@ tools/hero-review.html
 design-qa.md
 LOCAL-PREVIEW.md
 tools/serve.py
+
+# Ardot confidential handoff, content, and local review output
+Ardot_*.zip
+Ardot_*.md
+.ardot-private/
+output/playwright/ardot/
+.playwright-cli/
+
+# Private reader and local tooling are retained locally.
+uiux/ardot.html
+uiux/ardot.js
+tools/
+.impeccable/

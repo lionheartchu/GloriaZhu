@@ -1117,3 +1117,12 @@ header a:focus-visible, header button:focus-visible { outline: 2px solid var(--a
 @media (max-width: 380px) {
     .section-title { font-size: clamp(2rem, 10vw, 3rem); }
 }
+
+/* Art-directed SVGs fill the existing card without stretching their geometry. */
+.project-card--ardot picture { display:block; width:100%; height:100%; min-height:0; }
+.project-card--ardot .project-img { display:block; object-fit:cover; background:#e2e4ef; }
+.project-card--ardot .ardot-restricted { display:flex; align-items:center; gap:8px; margin-top:16px; font:11px/1.5 var(--font-mono); color:var(--text-muted); }
+@media (max-width:900px) {
+    .project-card--ardot picture { height:auto; }
+    .project-card--ardot .project-img { height:auto; aspect-ratio:3/2; }
+}
