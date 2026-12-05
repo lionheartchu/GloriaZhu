@@ -4,6 +4,11 @@
    Loaded AFTER project-theme.css (fonts, header, footer, nav, cursor
    are inherited from there). Everything here is scoped under
    .research-record / .record so it cannot leak into Project pages.
+
+   Layout: one continuous sheet on a 12-column grid. Sections put their
+   number + heading in a 3-column rail and their content in the other
+   nine; evidence that needs room spans all twelve. Structure comes from
+   hairlines, numbering and type — not from nested boxes.
    ============================================================ */
 
 .research-record {
@@ -16,6 +21,10 @@
     --muted: #4E5A67;       /* darkened for caption/label legibility */
     --faint: #6C7683;       /* darkened for provenance / colophon labels */
     --mark:  #7075FF;       /* restrained periwinkle: index, links, focus */
+    --mark-deep: #4F55D8;   /* periwinkle at text contrast on paper */
+    --gut: clamp(14px, 1.8vw, 26px);
+    --gut-lg: clamp(1.5rem, 3vw, 3rem);
+    --sec-pad: clamp(2rem, 3.2vw, 2.75rem);
     background: var(--canvas);
     color: var(--ink);
 }
@@ -31,7 +40,6 @@
     border-bottom: 1px solid var(--rule-soft);
 }
 
-
 .record-canvas {
     width: 92%;
     max-width: 1240px;
@@ -45,66 +53,46 @@
     background: var(--paper);
     border: 1px solid var(--rule);
     border-radius: 3px;
-    padding: clamp(1.75rem, 4.5vw, 4.5rem);
+    padding: clamp(1.75rem, 4.5vw, 4.25rem);
 }
 
 /* Back link sits on the warm canvas, above the sheet */
 .research-record .back-link { color: var(--muted); }
 .research-record .back-link:hover { color: var(--mark); }
 
-/* Full/partial hairline dividers between plates */
-.rule {
-    border: 0;
-    border-top: 1px solid var(--rule-soft);
-    margin: 0;
-}
-
-/* Shared plate rhythm */
-.plate { padding: clamp(3rem, 6.5vw, 7rem) 0; }
-.plate:last-of-type { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
-
-.plate-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.4rem;
-}
-.plate-label::before {
-    content: "";
-    width: 6px; height: 6px;
-    background: var(--mark);
-    border-radius: 1px;
-    flex-shrink: 0;
-}
-
-.plate-lead {
-    font-family: var(--font-ui);
-    font-size: 17px;
-    line-height: 1.65;
-    color: var(--ink);
-    max-width: 64ch;
-}
-.plate-lead + .plate-lead { margin-top: 1rem; }
-
 .record figure { margin: 0; }
 .record img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.record ol, .record ul { list-style: none; }
 
-figcaption, .cap {
+.record figcaption {
     font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1.5;
     letter-spacing: 0.01em;
     color: var(--muted);
-    margin-top: 0.6rem;
+    margin-top: 0.55rem;
+}
+
+/* Running text */
+.prose p {
+    font-family: var(--font-ui);
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: var(--ink);
+    max-width: 62ch;
+}
+.prose p + p { margin-top: 0.9rem; }
+.prose em { font-style: normal; color: var(--mark-deep); }
+.lede {
+    font-family: var(--font-ui);
+    font-size: 17.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 60ch;
 }
 
 /* --- COVER ------------------------------------------------------ */
-.cover { padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+.cover { padding-bottom: clamp(2.25rem, 4vw, 3.5rem); }
 
 .cover-index {
     font-family: var(--font-mono);
@@ -112,272 +100,641 @@ figcaption, .cap {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
-    padding-bottom: 1.4rem;
-    margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+    padding-bottom: 1rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.4rem);
     border-bottom: 1px solid var(--rule-soft);
 }
-.cover-index .cov-no { color: var(--mark); }
+.cover-index .cov-no { color: var(--mark); margin-right: 0.7rem; }
 
-.cover-grid {
-    display: grid;
-    grid-template-columns: 5fr 5.4fr;   /* image ~11% smaller; text a touch wider */
-    gap: clamp(1.75rem, 4vw, 4rem);
-    align-items: center;
-}
-/* Let both tracks shrink to the paper rail. Without this the nowrap title
-   sets a min-content floor that widens the grid and pushes the cover image
-   past the sheet edge on narrow screens. The title itself is untouched. */
-.cover-body,
-.cover-figure { min-width: 0; }
-
+/* The title runs as a masthead across the whole composition */
 .cover-title {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(44px, 5vw, 70px);
+    font-size: clamp(40px, 5.2vw, 76px);
     line-height: 1.0;
     letter-spacing: -0.015em;
     color: var(--ink);
-    margin: 0 0 1.4rem;
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
 }
 .cover-title .ttl2 { white-space: nowrap; }   /* keep "an Elephant" on one line */
 
-.cover-desc {
+/* Text column and photograph share top and bottom edges: the question
+   hangs from the photo's top, the publication/role ledger sits on its foot. */
+.cover-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+        "q    fig"
+        "desc fig"
+        "meta fig";
+    column-gap: var(--gut-lg);
+}
+.cover-question {
+    grid-area: q;
     font-family: var(--font-ui);
-    font-size: 20px;
-    line-height: 1.5;
+    font-size: clamp(21px, 1.95vw, 27px);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
     color: var(--ink);
-    max-width: 42ch;
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.1rem;
 }
-
-.cover-line {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    line-height: 1.7;
+.cover-desc {
+    grid-area: desc;
+    font-family: var(--font-ui);
+    font-size: 15.5px;
+    line-height: 1.55;
     color: var(--muted);
+    max-width: 40ch;
 }
-.cover-line .cov-role { text-transform: uppercase; letter-spacing: 0.1em; }
-.cover-status { margin-top: 0.5rem; color: var(--ink); }
-.cover-status .dot { color: var(--mark); }
-
-.cover-actions {
-    display: flex;
-    gap: 1.6rem;
-    margin-top: 1.8rem;
-}
-.cover-actions a {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink);
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 0.25rem;
-    transition: color 0.25s ease, border-color 0.25s ease;
-}
-.cover-actions a:hover { color: var(--mark); border-color: var(--mark); }
-
-/* Paper / Repository before release: same slot and rhythm as the links,
-   but inert — dashed rule and a status tag instead of an arrow. */
-.cover-actions .pending {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--faint);
-    border-bottom: 1px dashed var(--rule);
-    padding-bottom: 0.25rem;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    cursor: default;
-}
-.cover-actions .pending .tag {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--mark);
-}
-
-/* Full-frame cover at its natural 1600:1001 — capped, never cropped. */
-.cover-figure {
-    max-width: 520px;          /* ≈520 × 325 at desktop */
-    justify-self: end;
-}
+.cover-figure { grid-area: fig; min-width: 0; }
 .cover-figure img { border: 1px solid var(--rule-soft); }
 
-/* --- PLATE 01 — PARTIAL SIGHT ---------------------------------- */
-.frag-row {
-    display: flex;
-    gap: clamp(1.25rem, 3vw, 2.75rem);
-    align-items: flex-end;   /* share a baseline, unequal heights */
-    margin: 2.5rem 0 1.5rem;
-    flex-wrap: wrap;
-}
-/* Three source frames at a near-even 30/25/30 relationship, each held to a
-   fixed maximum so no single fragment reads as the subject of the plate. */
-.frag { min-width: 0; }
-.frag.trunk   { flex: 0 1 30%; max-width: 240px; }
-.frag.eye     { flex: 0 1 25%; max-width: 208px; }
-.frag.tailfur { flex: 0 1 30%; max-width: 240px; }
-.frag img {
-    filter: grayscale(1) contrast(1.03);
-    border: 1px solid var(--rule-soft);
-}
-.frag figcaption strong { color: var(--ink); font-weight: 600; font-family: var(--font-mono); }
-.frag .assoc { color: var(--muted); }
-
-.evidence-note {
-    font-family: var(--font-ui);
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--muted);
-    max-width: 60ch;
-    padding-left: 1rem;
-    border-left: 1px solid var(--rule);
-}
-
-/* --- PLATE 02 — THE INSTRUMENT --------------------------------- */
-.instrument {
+.cover-meta { grid-area: meta; align-self: end; margin-top: 1.5rem; }
+.cover-meta div {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;                 /* joined contact strip on desktop */
-    margin: 2.25rem 0 1.25rem;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--rule-soft);
 }
-.movement figure { position: relative; }
-.movement img { border: 1px solid var(--rule-soft); }
-.movement .mv {
+.cover-meta dt {
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 0.55rem;
-    display: flex; align-items: baseline; gap: 0.5rem;
+    color: var(--faint);
+    padding-top: 0.2em;
 }
-.movement .mv .n { color: var(--mark); }
-
-.system-line {
-    font-family: var(--font-ui);
-    font-size: 17px;
-    line-height: 1.65;
-    color: var(--ink);
-    max-width: 64ch;
-    margin-top: 1.75rem;
-}
-.instrument-cap {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.02em;
-    color: var(--muted);
-    margin-top: 0.9rem;
-}
-
-/* --- PLATE 03 — COLLECTED SPECIMENS ---------------------------- */
-
-/* Archive context first: the pilot table, then the isolated outputs. */
-.archive-context {
-    display: grid;
-    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-    gap: clamp(1.75rem, 4vw, 3.5rem);
-    align-items: center;
-    margin: 2.5rem 0 clamp(2.5rem, 5vw, 4rem);
-}
-.pilot-figure { min-width: 0; }
-.pilot-figure img { border: 1px solid var(--rule-soft); }
-
-/* Four isolated specimens, deliberately sized — a quiet 2×2 sheet that
-   sits well under the pilot and well under the Plate 02 contact strip. */
-.specimen-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, clamp(240px, 27vw, 330px)));
-    gap: clamp(1.75rem, 3.5vw, 3.25rem) clamp(1.5rem, 3vw, 3rem);
-    align-items: start;
-    justify-content: start;
+.cover-meta dd {
     margin: 0;
-}
-.specimen { min-width: 0; }
-
-/* Archival mount: white card, internal negative space, image never cropped */
-.specimen .mount {
-    background: #fff;
-    border: 1px solid var(--rule-soft);
-    border-radius: 2px;
-    padding: clamp(0.9rem, 1.8vw, 1.4rem);
-    aspect-ratio: 1 / 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.specimen .mount img {
-    width: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    border: 0;
-    border-radius: 0;
-}
-
-.provenance {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
-    letter-spacing: 0.02em;
-    color: var(--muted);
-    margin-top: 0.7rem;
-}
-.provenance .frag-tag { color: var(--ink); text-transform: uppercase; letter-spacing: 0.1em; }
-.provenance .k { color: var(--faint); }
-
-.observations { display: grid; gap: 1.5rem; }
-.obs {
     font-family: var(--font-ui);
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 13.5px;
+    line-height: 1.5;
     color: var(--muted);
-    padding-left: 1rem;
-    border-left: 1px solid var(--rule);
 }
-.obs b { color: var(--ink); font-weight: 600; }
+.cover-meta dd > span {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-right: 0.9rem;
+}
+.paper-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mark-deep);
+    border-bottom: 1px solid currentColor;
+    line-height: 1.35;
+    transition: color 0.25s ease;
+}
+.paper-link:hover { color: var(--ink); }
+.role-list { display: grid; gap: 0.15rem; }
+.role-list li { position: relative; padding-left: 0.85rem; }
+.role-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.62em;
+    width: 4px; height: 4px;
+    background: var(--faint);
+}
 
-/* --- COLOPHON — shallow ledger --------------------------------- */
-.colophon { padding-top: clamp(2rem, 4vw, 3rem); }
-.colophon-title {
+/* --- SECTIONS: rail + body on a 12-column grid ------------------ */
+.sec,
+.inv,
+.plate-cmp,
+.print-note,
+.colophon {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gut);
+}
+.sec {
+    row-gap: clamp(1.25rem, 2vw, 1.75rem);
+    padding: var(--sec-pad) 0;
+    border-top: 1px solid var(--rule-soft);
+}
+.sec-head  { grid-column: 1 / 4; }
+.sec-body  { grid-column: 4 / -1; min-width: 0; }
+.sec-wide  { grid-column: 1 / -1; min-width: 0; }
+
+.sec-kicker {
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--faint);
-    margin-bottom: 1.4rem;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
 }
-.ledger { display: grid; gap: 0; max-width: 760px; margin: 0; }
-.ledger div {
+.sec-kicker .n { color: var(--mark); margin-right: 0.45rem; }
+.sec-head h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--ink);
+}
+
+/* Two short paragraphs side by side: premise, not an essay */
+.prose--split {
     display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 1.25rem;
-    padding: 0.75rem 0;
-    border-top: 1px solid var(--rule-soft);
-    font-size: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gut-lg);
 }
-.ledger dt {
+.prose--split p + p { margin-top: 0; }
+
+/* Line art and engravings carry the paper tone baked into their ground,
+   so they sit on the sheet without a pale box (no blend modes needed). */
+.parable img { border-radius: 0; max-width: 700px; }
+
+/* --- 02 — DESIGN INVESTIGATIONS ---------------------------------- */
+.inv {
+    grid-column: 1 / -1;
+    row-gap: 1rem;
+    padding-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+.inv-title {
+    grid-column: 1 / 4;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.35;
+    color: var(--ink);
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    padding-right: 0.5rem;
+}
+.inv-no {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--mark);
+    flex-shrink: 0;
+}
+.inv > .inv-body { grid-column: 4 / -1; min-width: 0; }
+.inv-body { display: grid; gap: 1.3rem; }
+.inv-text {
+    font-family: var(--font-ui);
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: var(--ink);
+    max-width: 64ch;
+}
+/* A and D are context for B and C: same rail, quieter voice, no figure */
+.inv--support .inv-title { color: var(--muted); }
+.inv--support .inv-text { color: var(--muted); }
+.inv-lead {
+    font-family: var(--font-ui);
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 66ch;
+}
+
+/* Ten fragment cards as a contact sheet, at the cards' own proportion */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 8px;
+}
+.cards img { border: 1px solid var(--rule-soft); }
+.cards span {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+    white-space: nowrap;
+}
+.cards .is-focus img { border-color: var(--mark); }
+.cards .is-focus span { color: var(--mark-deep); }
+.cards .is-read span { color: var(--muted); }
+
+/* One focal reading, ranked; the other fragments stay as quiet footnotes */
+.recog {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    column-gap: var(--gut-lg);
+    align-items: start;
+}
+.recog-head {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mark-deep);
+    margin-bottom: 0.35rem;
+}
+.rank li {
+    display: grid;
+    grid-template-columns: 1.3rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: baseline;
+    padding: 0.2rem 0;
+    border-top: 1px solid var(--rule-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink);
+}
+.rank .r { font-size: 10.5px; color: var(--faint); }
+.rank .pc { color: var(--muted); }
+.rank i { font-style: normal; font-size: 10.5px; color: var(--faint); margin-left: 0.4rem; }
+.rank .hit, .rank .hit .pc, .rank .hit i, .rank .hit .r { color: var(--mark-deep); }
+.rank .hit { border-top-color: var(--mark); border-bottom: 1px solid var(--mark); }
+/* Branching reconstruction: 1 fragment → 10 readings → 2 kept → 1 hybrid.
+   Wires are stretched SVGs whose y-coordinates are percentages of the
+   ten-row list, so curves land on rows at any width. */
+.branch-grid {
+    --row: 16px;
+    display: grid;
+    grid-template-columns: 54px minmax(20px, 1fr) 172px minmax(20px, 0.9fr) 216px minmax(20px, 0.8fr) 84px;
+    grid-template-rows: auto calc(var(--row) * 10);
+    row-gap: 0.6rem;
+}
+.bh {
+    grid-row: 1;
+    align-self: end;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+.bh b { font-weight: 400; font-size: 12px; color: var(--mark-deep); margin-right: 0.2rem; }
+.bh-src { grid-column: 1 / 3; }
+.bh-cand { grid-column: 3; padding-left: 0.5rem; }
+.bh-kept { grid-column: 5; padding-left: 0.5rem; }
+.bh-out { grid-column: 7; }
+.b-src, .b-wire, .b-cands, .b-kept, .b-out { grid-row: 2; position: relative; min-width: 0; }
+.b-src { grid-column: 1; align-self: center; }
+.b-src img { border: 1px solid var(--rule-soft); }
+.b-fan { grid-column: 2; }
+.b-cands { grid-column: 3; }
+.b-carry { grid-column: 4; }
+.b-kept { grid-column: 5; }
+.b-merge { grid-column: 6; }
+.b-out { grid-column: 7; }
+.b-wire { display: block; width: 100%; height: 100%; overflow: visible; }
+.b-wire path {
+    fill: none;
+    stroke: rgba(15, 23, 42, 0.2);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+.b-wire path.on { stroke: var(--mark); stroke-width: 1.4; }
+.b-cands li {
+    height: var(--row);
+    line-height: var(--row);
+    padding-left: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.b-cands .on { color: var(--ink); }
+.b-pick, .b-result { position: absolute; left: 0; top: calc(var(--y) * 1%); transform: translateY(-50%); }
+.b-pick {
+    padding-left: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink);
+    white-space: nowrap;
+}
+.b-pick span {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mark-deep);
+    margin-right: 0.35rem;
+}
+.b-result { display: flex; flex-direction: column; gap: 0.15rem; }
+.b-result img { width: 64px; border-radius: 0; }
+.b-result .ratio { font-family: var(--font-mono); font-size: 10.5px; color: var(--mark-deep); }
+.branch figcaption, .evidence figcaption { margin-top: 0.7rem; }
+.kind {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mark-deep);
+    margin-right: 0.5rem;
+}
+.evidence .kind { color: var(--muted); }
+
+/* The historical screen sits small, beside the lesson it taught */
+.c-history {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    column-gap: var(--gut-lg);
+    align-items: start;
+}
+.c-history .inv-text { font-size: 14.5px; color: var(--muted); }
+.evidence img { border: 1px solid rgba(15, 23, 42, 0.18); }
+
+/* Prompt schema: one quiet ground, set like a quoted source file */
+.code {
+    background: rgba(15, 23, 42, 0.035);
+    border-radius: 2px;
+    padding: 0.8rem 1rem 0.75rem;
+}
+.code-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.2rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.55rem;
+}
+.code-head span { text-transform: none; letter-spacing: 0.02em; color: var(--faint); }
+.code-body { margin: 0; display: grid; gap: 0.28rem; }
+.code-body div {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 0.7rem;
+}
+.code-body dt { font-family: var(--font-mono); font-size: 10.5px; line-height: 1.6; color: var(--mark-deep); }
+.code-body dd { margin: 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.6; color: var(--ink); }
+.code-more { margin-top: 0.5rem; }
+.code-more summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+.code-more summary::-webkit-details-marker { display: none; }
+.code-more summary::before { content: '+'; color: var(--mark); }
+.code-more[open] summary::before { content: '−'; }
+.code-more summary:hover { color: var(--mark-deep); }
+.code-more .code-body { margin-top: 0.4rem; }
+
+/* --- 03 — THE INSTRUMENT ---------------------------------------- */
+.key {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border: 1.5px solid var(--ink);
+    vertical-align: 0.05em;
+    flex-shrink: 0;
+}
+.key--h { background: var(--ink); }
+.key--m { background: transparent; }
+
+.movements {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gut);
+}
+.movements img { border: 1px solid var(--rule-soft); }
+/* Step markers share one line: node, number, name, then a hairline that
+   runs across the gutter to the next step's node. */
+.movements .mv {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0.7rem 0 0.45rem;
+}
+.movements .mv::before {
+    content: '';
+    width: 7px; height: 7px;
+    box-sizing: border-box;
+    border: 1px solid var(--mark);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.movements li:not(:last-child) .mv::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    margin-left: 0.35rem;
+    margin-right: calc(-1 * var(--gut));
+    background: var(--rule);
+}
+.movements .mv .n { color: var(--mark); }
+.movements .step {
+    display: flex;
+    gap: 0.55rem;
+    font-family: var(--font-ui);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+.movements .step + .step { margin-top: 0.25rem; }
+.movements .step .key { margin-top: 0.38em; }
+
+.spec {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    color: var(--faint);
+}
+
+/* --- 04 — SPECIMEN ARCHIVE --------------------------------------- */
+.plate-cmp { row-gap: 1.1rem; }
+.plate-specimens {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: var(--gut-lg);
+    justify-items: center;
+    padding: clamp(0.5rem, 2vw, 1.5rem) 0 0;
+}
+/* Images share a baseline row, captions a top-aligned row, whatever they wrap to */
+.plate-specimens li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    width: 100%;
+    max-width: 300px;
+}
+.plate-specimens img { align-self: end; border-radius: 0; }
+.prov {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--rule-soft);
+}
+.prov .ratio { display: block; color: var(--mark-deep); letter-spacing: 0.06em; }
+.plate-cap {
+    grid-column: 1 / -1;
+    margin-top: 0 !important;
+    color: var(--faint) !important;
+}
+
+/* Optional full plate: present, but out of the reading path */
+.more {
+    border-top: 1px dashed var(--rule);
+    padding-top: 0.8rem;
+}
+.more summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: '+'; color: var(--mark); width: 0.7em; }
+.more[open] summary::before { content: '−'; }
+.more summary:hover { color: var(--mark-deep); }
+.more-src { color: var(--faint); letter-spacing: 0.06em; text-transform: none; }
+.more figure { margin-top: 1rem; }
+.more img { border-radius: 0; border: 1px solid var(--rule-soft); }
+
+.print-note { row-gap: 1.25rem; align-items: start; }
+.print-note .pilot { grid-column: 1 / 5; }
+.print-note .prose { grid-column: 5 / -1; }
+.print-note .pilot img { border: 1px solid var(--rule-soft); }
+.print-note .prose p { font-size: 15.5px; }
+.minor {
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+}
+/* --- 05 — REFLECTIONS -------------------------------------------- */
+.contrib {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gut-lg);
+    margin: 1.4rem 0 0;
+}
+.contrib div { padding-top: 0.6rem; border-top: 1px solid var(--rule-soft); }
+.contrib dt {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mark-deep);
+    margin-bottom: 0.35rem;
+}
+.contrib dd {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+}
+.scope {
+    margin-top: 1.4rem;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--faint);
+    max-width: 78ch;
+}
+.scope span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 0.5rem;
+}
+
+/* --- COLOPHON — compact reference block -------------------------- */
+/* .colophon is a <footer>: undo the site footer's white band and padding */
+.record .colophon {
+    background: none;
+    border-top: 1px solid var(--rule-soft);
+    padding: clamp(1.75rem, 3.5vw, 2.5rem) 0 0;
+    row-gap: 1.25rem;
+}
+.colophon-title {
+    grid-column: 1 / 4;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+.colophon-ref { grid-column: 4 / -1; min-width: 0; }
+.colophon-ref p {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+.colophon-ref p + p { margin-top: 0.25rem; }
+.colophon-ref cite { font-style: normal; color: var(--ink); }
+.colophon-ref .me { color: var(--ink); font-weight: 600; }
+.colophon-ref a { color: var(--mark-deep); border-bottom: 1px solid transparent; }
+.colophon-ref a:hover { border-bottom-color: currentColor; }
+.colophon-ref .ref-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    margin-top: 0.5rem;
+}
+.colophon-ref .ref-exhibit { margin-top: 0.5rem; font-size: 13px; }
+
+/* Copy citation: a quiet ledger action in the mono label voice */
+.cite-copy {
+    padding: 0 0 0.1rem;
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed var(--rule);
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--faint);
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease;
 }
-.ledger dd {
-    margin: 0;
-    font-family: var(--font-ui);
-    color: var(--muted);
+.cite-copy:hover { color: var(--mark); border-bottom-color: var(--mark); }
+.cite-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--mark-deep);
 }
-.ledger dd .me { color: var(--ink); font-weight: 600; }
-.ledger dd a { color: var(--mark); border-bottom: 1px solid transparent; }
-.ledger dd a:hover { border-bottom-color: var(--mark); }
+/* Revealed only if the clipboard write fails */
+.cite-text {
+    margin-top: 0.6rem;
+    font-size: 13px !important;
+    line-height: 1.55;
+    user-select: all;
+}
 
 .record-return {
-    margin-top: clamp(2rem, 4vw, 3rem);
-    padding-top: 1.5rem;
+    grid-column: 1 / -1;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--rule-soft);
 }
 .record-return a {
@@ -392,6 +749,16 @@ figcaption, .cap {
 }
 .record-return a:hover { color: var(--mark); }
 
+.visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* --- Restrained reveal (opacity + tiny travel) ----------------- */
 .research-record .rise {
     opacity: 0;
@@ -402,6 +769,8 @@ figcaption, .cap {
 
 /* --- Focus visibility (all interactive elements) --------------- */
 .research-record a:focus-visible,
+.research-record .cite-copy:focus-visible,
+.research-record summary:focus-visible,
 .research-record .hamburger:focus-visible {
     outline: 2px solid var(--mark);
     outline-offset: 4px;
@@ -409,41 +778,80 @@ figcaption, .cap {
 }
 
 /* --- RESPONSIVE ------------------------------------------------- */
-@media (max-width: 900px) {
-    /* Title and body read first; the cover frame follows. */
-    .cover-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-    .cover-figure { justify-self: start; }
-    .cover-desc { max-width: none; }
+@media (min-width: 901px) {
+    .cover-title { white-space: nowrap; }   /* one-line masthead */
+}
 
-    /* Pilot over observations, both on the full inner rail */
-    .archive-context { grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (max-width: 1100px) {
+    /* narrower body: the secondary readings drop under the focal one */
+    .recog { grid-template-columns: minmax(0, 1fr); row-gap: 1.1rem; }
+    .branch-grid { grid-template-columns: 46px minmax(14px, 1fr) 160px minmax(14px, 0.9fr) 206px minmax(14px, 0.8fr) 76px; }
+}
+
+@media (max-width: 900px) {
+    /* Everything onto one column: heading, then content, then evidence */
+    .sec > *, .inv > *, .plate-cmp > *, .print-note > *, .colophon > * { grid-column: 1 / -1 !important; }
+    .sec { row-gap: 1.25rem; }
+    .inv { row-gap: 0.9rem; }
+    .sec-kicker { margin-bottom: 0.45rem; }
+
+    .cover-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas: "q" "fig" "desc" "meta";
+    }
+    .cover-question { font-size: 22px; }
+    .cover-figure { margin-bottom: 1.1rem; }
+    .cover-desc { max-width: none; }
+    .cover-meta { align-self: start; margin-top: 1.1rem; }
+
+    .movements { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
+    .movements li:nth-child(2n) .mv::after { display: none; }   /* rows of two: no line off the edge */
+
+
+    .contrib { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 }
 
 @media (max-width: 720px) {
     .research-record main { padding-top: 108px; }
     .record { width: 94%; padding: 1.5rem 1.25rem 2rem; }
     .record-canvas { width: 94%; }
-
-    /* fragments stack as three centred, individually capped artifacts */
-    .frag-row { display: block; }
-    /* `.record figure` also sets margin, so match its specificity to win */
-    .frag-row .frag { width: auto; margin: 0 auto 1.75rem; }
-    .frag-row .frag:last-child { margin-bottom: 0; }
-    .frag.trunk, .frag.tailfur { max-width: 230px; }
-    .frag.eye { max-width: 192px; }
-
-    /* instrument keeps its grouping as a 2×2 contact sheet */
-    .instrument { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-
-    /* pilot fills the inner rail; specimens stay small, centred mounts */
-    .specimen-grid {
-        grid-template-columns: repeat(auto-fit, minmax(0, 235px));
-        justify-content: center;
-    }
-
-    .ledger div { grid-template-columns: 1fr; gap: 0.2rem; }
-    .cover-actions { flex-wrap: wrap; }
     .cover-title .ttl2 { white-space: normal; }
+
+    .prose p { font-size: 16px; }
+    .prose--split { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+    .lede { font-size: 16.5px; }
+
+    .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 0.7rem; }
+
+    .recog { grid-template-columns: minmax(0, 1fr); row-gap: 1.1rem; }
+    .rank li { font-size: 11.5px; }
+
+    /* Branch diagram reflows top-to-bottom; the narrowing is carried by
+       the counts (1 → 10 → 2 → 1) and arrow-led headings, not the wires */
+    .branch-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 0.4rem; }
+    .b-wire { display: none; }
+    .bh, .b-src, .b-cands, .b-kept, .b-out { grid-column: 1 !important; grid-row: auto !important; }
+    .bh-src { order: 1; } .b-src { order: 2; }
+    .bh-cand { order: 3; } .b-cands { order: 4; }
+    .bh-kept { order: 5; } .b-kept { order: 6; }
+    .bh-out { order: 7; } .b-out { order: 8; }
+    .bh { padding-left: 0 !important; }
+    .bh:not(.bh-src) { margin-top: 0.5rem; }
+    .bh:not(.bh-src)::before { content: '↓'; color: var(--mark); margin-right: 0.45rem; }
+    .b-src img { width: 44px; }
+    .b-cands { columns: 2; column-gap: 1rem; }
+    .b-cands li { height: auto; line-height: 1.6; padding-left: 0; }
+    .b-kept, .b-out { display: grid; gap: 0.25rem; }
+    .b-pick, .b-result { position: static; transform: none; padding-left: 0; }
+    .b-result { flex-direction: row; align-items: center; gap: 0.7rem; }
+
+    .c-history { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+    .code-body div { grid-template-columns: 58px minmax(0, 1fr); gap: 0.5rem; }
+
+    /* Catalogue rows on a phone: plate left, label right */
+    .plate-specimens { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 1.25rem; justify-items: stretch; }
+    .plate-specimens li { grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: 1rem; align-items: end; max-width: none; }
 }
 
 /* --- Reduced motion -------------------------------------------- */

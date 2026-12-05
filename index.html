@@ -17,7 +17,7 @@
     <link rel="preload" href="Space_Mono/SpaceMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- Local fonts are loaded via CSS @font-face, no need for external font links -->
-    <link rel="stylesheet" href="style.css?v=20261019-whisper-restored">
+    <link rel="stylesheet" href="style.css?v=20261205-notes2">
     <link rel="stylesheet" href="hero-membrane.css?v=20260914-hero4">
     <link rel="stylesheet" href="cursor.css?v=20260911c">
     <script src="cursor.js?v=20260914-hero4" defer></script>
@@ -326,22 +326,22 @@
             <div class="research-log">
                 <!-- Opened dossier: № 001 -->
                 <article class="dossier">
-                    <a class="dossier-link" href="research/inferring-an-elephant.html" aria-label="View field note: Inferring an Elephant">
+                    <!-- Whole sheet opens the field note via a stretched link; the publication link sits above it -->
+                    <div class="dossier-body">
                         <div class="dossier-rail">
                             <span class="dossier-no">№ 001</span>
                             <span class="dossier-year">2025–2026</span>
-                            <span class="dossier-status">ACM UIST 2026 · Accepted Demo</span>
+                            <span class="dossier-status">ACM UIST 2026 · Demo</span>
                         </div>
 
                         <div class="dossier-main">
                             <h3 class="dossier-title">Inferring an Elephant</h3>
-                            <p class="dossier-abstract">A tangible human–AI interface that turns competing interpretations of a partial image into a printed hybrid specimen.</p>
-                            <div class="dossier-tags">
-                                <span>human-AI interaction</span>
-                                <span>tangible interface</span>
-                                <span>LLM</span>
+                            <p class="dossier-abstract">A tangible interface studying how partial perception and machine hallucination shape human–AI knowledge-making.</p>
+                            <p class="dossier-tags"><span>Human–AI interaction</span><span>Tangible interface</span><span>LLM</span></p>
+                            <div class="dossier-actions">
+                                <a class="dossier-link dossier-action" href="research/inferring-an-elephant.html" aria-label="View field note: Inferring an Elephant">View Field Note ↗</a>
+                                <a class="dossier-pub" href="https://doi.org/10.1145/3830397.3842437" target="_blank" rel="noopener" aria-label="Paper: Inferring an Elephant, ACM UIST 2026 (opens in a new tab)">Paper ↗</a>
                             </div>
-                            <span class="dossier-action">View Field Note ↗</span>
                         </div>
 
                         <aside class="dossier-side">
@@ -350,7 +350,7 @@
                                 <span class="fig-label">fig. 01</span>
                             </div>
                         </aside>
-                    </a>
+                    </div>
                 </article>
 
                 <!-- Footnote: № 002 -->

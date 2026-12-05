@@ -805,31 +805,48 @@ body.field-active .hero-spotlight { display: none; }
 /* Dossier: thin archival sheet — flat, hairline-bordered */
 .dossier {
     position: relative;
-    padding: 3rem 3.5rem;
+    padding: 2.75rem 3.25rem;
     background: linear-gradient(175deg, #FDFCF8 0%, #F8F6EF 100%);
     border: 1px solid rgba(15, 23, 42, 0.12);
     border-radius: 3px;
-    box-shadow: 0 2px 6px -3px rgba(15, 23, 42, 0.08);
     transition: border-color 0.3s ease;
 }
-/* Whole dossier is one keyboard-focusable link; action stays plain text */
-.dossier-link {
+.dossier-body {
     display: grid; grid-template-columns: 130px 1fr 250px;
     gap: 3rem; align-items: start;
-    color: inherit; text-decoration: none;
 }
+/* Whole dossier opens the field note: the link's ::after stretches over the
+   sheet. The publication link is lifted above that layer. */
+.dossier-link { color: inherit; text-decoration: none; }
+.dossier-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .dossier:has(.dossier-link:hover) { border-color: rgba(112, 117, 255, 0.4); }
 .dossier:has(.dossier-link:focus-visible) {
     outline: 2px solid var(--accent-primary); outline-offset: 6px;
 }
 .dossier-link:focus { outline: none; }
+.dossier-actions {
+    display: flex; flex-wrap: wrap; align-items: baseline;
+    gap: 0.6rem 2.4rem; margin-top: 1.6rem;
+}
 .dossier-action {
-    display: inline-block; margin-top: 1.6rem;
+    display: inline-block;
     font-family: var(--font-mono); font-size: 0.7rem;
     text-transform: uppercase; letter-spacing: 0.14em;
     color: var(--text-main); transition: color 0.3s ease;
 }
 .dossier:has(.dossier-link:hover) .dossier-action { color: var(--accent-secondary); }
+/* Secondary: quieter ink, hairline rule, its own hover */
+.dossier-pub {
+    position: relative; z-index: 2;
+    font-family: var(--font-mono); font-size: 0.66rem;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-muted); text-decoration: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.15);
+    padding-bottom: 0.15rem;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+.dossier-pub:hover { color: var(--accent-secondary); border-bottom-color: var(--accent-secondary); }
+.dossier-pub:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 4px; }
 /* Sheets stacked underneath, offset to the right-bottom */
 .dossier::before {
     content: '';
@@ -851,51 +868,48 @@ body.field-active .hero-spotlight { display: none; }
 }
 
 .dossier-rail {
-    display: flex; flex-direction: column; gap: 0.9rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
     padding-right: 2rem;
-    border-right: 1px solid rgba(15, 23, 42, 0.08);
+    border-right: 1px solid rgba(15, 23, 42, 0.06);
     font-family: var(--font-mono);
 }
 .dossier-no { font-size: 0.75rem; color: var(--accent-primary); }
-.dossier-year { font-size: 0.7rem; color: var(--text-muted); }
+.dossier-year { font-size: 0.66rem; color: var(--text-muted); }
 .dossier-status {
-    font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--text-muted); text-align: left;
+    font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.1em;
+    line-height: 1.6; color: var(--text-muted); text-align: left;
 }
 
 .dossier-title { font-family: var(--font-display); font-size: 1.7rem; color: var(--text-main); line-height: 1.2; margin-bottom: 1.1rem; }
-.dossier-abstract { color: var(--text-muted); font-size: 0.95rem; line-height: 1.75; max-width: 520px; margin-bottom: 1.4rem; }
-.dossier-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.dossier-tags span {
-    font-family: var(--font-mono); font-size: 0.6rem;
+.dossier-abstract { color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; max-width: 480px; margin-bottom: 1rem; }
+/* Keywords as one quiet catalogue line, not underlined chips */
+.dossier-tags {
+    font-family: var(--font-mono); font-size: 0.58rem;
     text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.15);
-    padding-bottom: 0.15rem;
 }
+.dossier-tags span + span::before { content: ' · '; }
 
 .dossier-fig img {
     width: 100%; height: auto; display: block;
-    border-radius: 4px; filter: saturate(0.85);
-    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 2px; filter: saturate(0.85);
 }
+.dossier .fig-label { font-size: 0.56rem; }
 .fig-label {
     display: block; margin-top: 0.6rem;
     font-family: var(--font-mono); font-size: 0.6rem;
     letter-spacing: 0.12em; color: var(--text-light);
 }
 
-/* Footnote strip: № 002, deliberately lighter */
+/* Footnote: № 002, a bare catalogue line under the stack — no box */
 .log-footnote {
-    display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap;
-    margin-top: 2.2rem;
-    padding: 0.9rem 1.3rem;
-    border-left: 2px solid rgba(112, 117, 255, 0.35);
-    background: rgba(255, 255, 255, 0.45);
+    display: flex; align-items: baseline; gap: 1.4rem; flex-wrap: wrap;
+    margin-top: 2.6rem;
+    padding-left: 0.1rem;
     font-family: var(--font-mono);
 }
-.foot-no { font-size: 0.68rem; color: var(--accent-primary); }
-.foot-meta { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-light); }
-.foot-line { font-size: 0.75rem; color: var(--text-muted); }
+.foot-no { font-size: 0.62rem; color: var(--accent-primary); opacity: 0.8; }
+.foot-meta { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-light); }
+.foot-line { font-size: 0.66rem; color: var(--text-light); }
 .log-caret {
     display: inline-block; width: 8px; height: 1em;
     background: var(--accent-primary); margin-left: 8px;
@@ -1045,7 +1059,7 @@ footer { padding: 3rem var(--container-padding); border-top: 1px solid var(--bor
         grid-column: 1 / -1; grid-row: auto; margin-top: 0;
     }
     .dossier { padding: 2rem; }
-    .dossier-link { grid-template-columns: 1fr; gap: 2rem; }
+    .dossier-body { grid-template-columns: 1fr; gap: 2rem; }
     .dossier-rail {
         flex-direction: row; align-items: center;
         border-right: none; border-bottom: 1px solid rgba(15, 23, 42, 0.08);

@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inferring an Elephant — Field Note | Gloria Zhu</title>
-    <meta name="description" content="A field note on Inferring an Elephant: a tangible human–AI interface that turns competing interpretations of a partial image into a printed hybrid specimen. Accepted demo, ACM UIST 2026. By Gloria Zhu (published as Zimu Zhu).">
+    <meta name="description" content="A field note on Inferring an Elephant, a tangible research interface for studying human–AI co-hallucination: how people and a vision model make knowledge from one fragment of an elephant. ACM UIST 2026 Demo. By Gloria Zhu (published as Gloria Zimu Zhu).">
     <link rel="canonical" href="https://lionheartchu.github.io/GloriaZhu/research/inferring-an-elephant.html">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:title" content="Inferring an Elephant — a tangible human–AI interface">
-    <meta property="og:description" content="Competing interpretations of a partial image, turned into a printed hybrid specimen. Accepted demo, ACM UIST 2026.">
+    <meta property="og:description" content="How do humans and AI make knowledge when each sees only part of the whole? A tangible research interface, ACM UIST 2026 Demo.">
     <meta property="og:url" content="https://lionheartchu.github.io/GloriaZhu/research/inferring-an-elephant.html">
     <meta property="og:image" content="https://lionheartchu.github.io/GloriaZhu/image/inferring-elephant/og.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Inferring an Elephant — a tangible human–AI interface">
-    <meta name="twitter:description" content="Competing interpretations of a partial image, turned into a printed hybrid specimen. Accepted demo, ACM UIST 2026.">
+    <meta name="twitter:description" content="How do humans and AI make knowledge when each sees only part of the whole? A tangible research interface, ACM UIST 2026 Demo.">
     <meta name="twitter:image" content="https://lionheartchu.github.io/GloriaZhu/image/inferring-elephant/og.webp">
 
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -25,13 +25,12 @@
     <!-- Shared system (fonts, header, footer, nav, cursor) -->
     <link rel="stylesheet" href="../project-theme.css?v=20260918">
     <!-- Page-scoped Field Notes record -->
-    <link rel="stylesheet" href="../research-theme.css?v=20260918">
+    <link rel="stylesheet" href="../research-theme.css?v=20261205-ed3">
     <link rel="stylesheet" href="../cursor.css?v=20260911c">
     <script src="../cursor.js?v=20260911c" defer></script>
     <script src="../project-ui.js?v=20260918" defer></script>
 </head>
 <body class="research-record">
-    <!-- Custom Cursor -->
 
     <!-- Header -->
     <header>
@@ -64,144 +63,309 @@
         <!-- One continuous record sheet -->
         <article class="record">
 
-            <!-- ═══ RECORD COVER ═══ -->
-            <section class="cover rise">
-                <div class="cover-index">
-                    <span class="cov-no">№ 001</span> · 2025–2026 · Human–AI Interaction Research
-                </div>
+            <!-- ═══ COVER ═══ -->
+            <section class="cover rise" aria-labelledby="record-title">
+                <p class="cover-index"><span class="cov-no">№ 001</span> Field Note · Human–AI Interaction · 2025–26</p>
+                <h1 class="cover-title" id="record-title">Inferring <span class="ttl2">an Elephant</span></h1>
+
                 <div class="cover-grid">
-                    <div class="cover-body">
-                        <h1 class="cover-title">Inferring<br><span class="ttl2">an Elephant</span></h1>
-                        <p class="cover-desc">A tangible human–AI interface that turns competing interpretations of a partial image into a printed hybrid specimen.</p>
-                        <p class="cover-line">
-                            <span class="cov-role">Interaction design · Physical prototyping · Research &amp; writing</span><br>
-                            <span class="cover-status"><span class="dot">▪</span> Accepted Demo · ACM UIST 2026</span>
-                        </p>
-                        <!-- Not yet public: stated as status, not linked -->
-                        <div class="cover-actions">
-                            <span class="pending">Paper <span class="tag">Upcoming</span></span>
-                            <span class="pending">Repository <span class="tag">Upcoming</span></span>
-                        </div>
-                    </div>
+                    <p class="cover-question">How do humans and AI make knowledge when each sees only part of the whole?</p>
+
                     <figure class="cover-figure">
                         <img src="../image/elephant-cover.webp" fetchpriority="high" decoding="async" alt="The gray felt-covered device on a white surface: two metal knobs, a white rotary dial, a small OLED screen, and a printed elephant on thermal paper emerging from a slot, with black-and-white elephant fragment cards scattered around and a hand holding one card." width="1600" height="1001">
                     </figure>
+
+                    <p class="cover-desc">A tangible research interface in which a participant steers a vision model’s misreadings of an elephant fragment into a printed hybrid specimen.</p>
+
+                    <dl class="cover-meta">
+                        <div>
+                            <dt>Venue</dt>
+                            <dd><span>ACM UIST 2026 · Demo</span>
+                                <a class="paper-link" href="https://doi.org/10.1145/3830397.3842437" target="_blank" rel="noopener">Paper ↗<span class="visually-hidden"> (ACM Digital Library, opens in a new tab)</span></a></dd>
+                        </div>
+                        <div>
+                            <dt>My role</dt>
+                            <dd>
+                                <ul class="role-list">
+                                    <li>Designed and built the interface and Arduino instrument</li>
+                                    <li>Refined both through pilot sessions</li>
+                                    <li>Co-authored the paper</li>
+                                </ul>
+                            </dd>
+                        </div>
+                    </dl>
                 </div>
             </section>
 
-            <hr class="rule">
-
-            <!-- ═══ PLATE 01 — PARTIAL SIGHT ═══ -->
-            <section class="plate rise">
-                <div class="plate-label">Plate 01 · Partial Sight</div>
-                <p class="plate-lead">The piece began with a fragment. We showed a single part of an elephant to an animal-recognition model and to people, and compared what each inferred. Neither sees the whole animal; both extrapolate confidently from a sliver. Where the model’s guesses and a person’s rarely coincide, a gap opens — and that gap, not the correct answer, is where the interaction lives.</p>
-
-                <div class="frag-row">
-                    <figure class="frag trunk">
-                        <img src="../image/inferring-elephant/frag-trunk.webp" loading="lazy" decoding="async" alt="Photograph of an elephant's curled trunk with a tusk above it." width="427" height="596">
-                        <figcaption><strong>Trunk</strong><span class="assoc"> — read as elephant, then Turkey · Black Vulture · Emu</span></figcaption>
-                    </figure>
-                    <figure class="frag eye">
-                        <img src="../image/inferring-elephant/frag-eye.webp" loading="lazy" decoding="async" alt="Close-up photograph of an elephant's eye with an amber iris set in wrinkled gray skin." width="608" height="848">
-                        <figcaption><strong>Eye</strong><span class="assoc"> — Mirounga · Cutlassfish · Pug</span></figcaption>
-                    </figure>
-                    <figure class="frag tailfur">
-                        <img src="../image/inferring-elephant/frag-tailfur.webp" loading="lazy" decoding="async" alt="Photograph of the coarse black hair at the end of an elephant's tail against dry grass." width="640" height="894">
-                        <figcaption><strong>Tail fur</strong><span class="assoc"> — Rhea · Bustard · Porcupine</span></figcaption>
-                    </figure>
+            <!-- ═══ 01 — PREMISE ═══ -->
+            <section class="sec rise" aria-labelledby="premise-h">
+                <div class="sec-head">
+                    <p class="sec-kicker"><span class="n">01</span> Premise</p>
+                    <h2 id="premise-h">Incomplete perception</h2>
                 </div>
-
-                <p class="evidence-note">Across seven parts, about half of the people we asked still named the elephant; the rest saw everything from killer whale to peacock. The machine misreads too — but almost never along the same path. That mismatch, not the right answer, is the material the interface works with.</p>
+                <div class="sec-body prose prose--split">
+                    <p>In the parable, each blind man touches one part of an elephant and confidently names a different animal. A vision model given a fragment does the same: with no whole to check against, it extrapolates.</p>
+                    <p>The project stages that extrapolation as a shared act. We call it <em>human–AI co-hallucination</em>: a person’s guess, a model’s misreadings and the person’s choices, assembled into an interpretation the fragment alone cannot support.</p>
+                </div>
+                <figure class="sec-body parable">
+                    <img src="../image/inferring-elephant/parable.webp" loading="lazy" decoding="async" alt="Diagram. On the left, five silhouetted people each touch a different part of an outlined elephant and guess snake, walrus, bat, rhinoceros and cow. An approximately-equals sign links them to a machine-vision camera under a question mark, whose arrows point at a framed photograph of the elephant's trunk beside a black silhouette of the whole elephant." width="1800" height="439">
+                    <figcaption>fig. 02 — The parable as a model of inference: people and a vision model each extrapolate from one part.</figcaption>
+                </figure>
             </section>
 
-            <hr class="rule">
-
-            <!-- ═══ PLATE 02 — THE INSTRUMENT ═══ -->
-            <section class="plate rise">
-                <div class="plate-label">Plate 02 · The Instrument</div>
-                <p class="plate-lead">The whole exchange happens on one handheld device, in four movements.</p>
-
-                <div class="instrument">
-                    <div class="movement">
-                        <figure>
-                            <img src="../image/inferring-elephant/teaser-1.webp" loading="lazy" decoding="async" alt="A hand inserting an elephant-fragment card into the device's scanning slot." width="760" height="506">
-                        </figure>
-                        <div class="mv"><span class="n">01</span> Perceive</div>
-                    </div>
-                    <div class="movement">
-                        <figure>
-                            <img src="../image/inferring-elephant/teaser-2.webp" loading="lazy" decoding="async" alt="A hand turning the device's rotary knob to choose from the species list shown on the small screen." width="760" height="507">
-                        </figure>
-                        <div class="mv"><span class="n">02</span> Choose</div>
-                    </div>
-                    <div class="movement">
-                        <figure>
-                            <img src="../image/inferring-elephant/teaser-3.webp" loading="lazy" decoding="async" alt="A hand adjusting the device's slider to weight the two chosen species against each other." width="760" height="507">
-                        </figure>
-                        <div class="mv"><span class="n">03</span> Weight</div>
-                    </div>
-                    <div class="movement">
-                        <figure>
-                            <img src="../image/inferring-elephant/teaser-4.webp" loading="lazy" decoding="async" alt="A hand pressing the device's button as a printed hybrid specimen emerges on thermal paper." width="760" height="506">
-                        </figure>
-                        <div class="mv"><span class="n">04</span> Print</div>
-                    </div>
+            <!-- ═══ 02 — DESIGN INVESTIGATIONS ═══ -->
+            <section class="sec rise" aria-labelledby="inv-h">
+                <div class="sec-head">
+                    <p class="sec-kicker"><span class="n">02</span> Design investigations</p>
+                    <h2 id="inv-h">Research through design</h2>
+                </div>
+                <div class="sec-body prose">
+                    <p class="lede">Through four design investigations, we explored how perception, human participation and generative rules shape the outcomes of machine hallucination.</p>
                 </div>
 
-                <p class="system-line">One device runs the whole loop. It reads the fragment, offers ten candidate species with the confidence scores hidden, and lets you keep two — an anchor you find plausible and a challenger that intrigues you — then weight one against the other. Computer vision, a language model, and image generation turn that choice into a creature, printed as a specimen.</p>
-                <p class="instrument-cap">Arduino-driven controls — NFC scan-in, rotary select, dominance slider, thermal print.</p>
+                <!-- A · supporting context: written, no figure -->
+                <article class="inv inv--support" aria-labelledby="inv-a">
+                    <h3 class="inv-title" id="inv-a"><span class="inv-no">A</span> Choosing an inference domain</h3>
+                    <div class="inv-body">
+                        <p class="inv-text">Early hybrids made from everyday objects were chaotic and hard to read, with no shared categories to anchor a guess. Animals gave both people and vision models a common taxonomy and named anatomy, so hybrids could combine conflicting cues and still read as plausible creatures.</p>
+                    </div>
+                </article>
+
+                <!-- B · partial perception: card contact sheet + one focal machine reading -->
+                <article class="inv" aria-labelledby="inv-b">
+                    <h3 class="inv-title" id="inv-b"><span class="inv-no">B</span> Designing partial perception</h3>
+                    <div class="inv-body">
+                        <p class="inv-lead">One elephant, ten anatomical fragments. Participant and model each see one at a time.</p>
+
+                        <ol class="cards" aria-label="The ten fragment cards">
+                            <li><img src="../image/inferring-elephant/fragments/back.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Back</span></li>
+                            <li><img src="../image/inferring-elephant/fragments/ear.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Ear</span></li>
+                            <li class="is-focus"><img src="../image/inferring-elephant/fragments/eye.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Eye</span></li>
+                            <li><img src="../image/inferring-elephant/fragments/feet.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Feet</span></li>
+                            <li><img src="../image/inferring-elephant/fragments/forehead.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Forehead</span></li>
+                            <li><img src="../image/inferring-elephant/fragments/leg.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Leg</span></li>
+                            <li class="is-read"><img src="../image/inferring-elephant/fragments/trunk.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Trunk</span></li>
+                            <li class="is-read"><img src="../image/inferring-elephant/fragments/tail-fur.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Tail fur</span></li>
+                            <li><img src="../image/inferring-elephant/fragments/tail.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Tail</span></li>
+                            <li><img src="../image/inferring-elephant/fragments/tusk.webp" loading="lazy" decoding="async" alt="" width="240" height="335"><span>Tusk</span></li>
+                        </ol>
+
+                        <!-- Cached recognition output (Baidu animal recognition), confidence × 100 -->
+                        <div class="recog">
+                            <div class="recog-main">
+                                <p class="recog-head">Eye · machine reading, confidence %</p>
+                                <ol class="rank" aria-label="Top six machine readings for the eye fragment">
+                                    <li><span class="r">1</span><span class="nm">Mirounga (elephant seal)</span><span class="pc">18.1</span></li>
+                                    <li><span class="r">2</span><span class="nm">Cutlassfish</span><span class="pc">14.1</span></li>
+                                    <li><span class="r">3</span><span class="nm">Pug</span><span class="pc">2.6</span></li>
+                                    <li><span class="r">4</span><span class="nm">Swedish Elkhound</span><span class="pc">2.1</span></li>
+                                    <li><span class="r">5</span><span class="nm">Giant Oarfish</span><span class="pc">1.5</span></li>
+                                    <li class="hit"><span class="r">6</span><span class="nm">Asian Elephant <i>the source animal</i></span><span class="pc">1.3</span></li>
+                                </ol>
+                            </div>
+                            <p class="inv-text">People misread the fragments too: 53.7% of 54 preliminary responses named or included elephant, along different paths from the model. That gap between human and machine readings became the space the interaction works in.</p>
+                        </div>
+
+                    </div>
+                </article>
+
+                <!-- C · participation: branching reconstruction + the historical screen beside its lesson -->
+                <article class="inv" aria-labelledby="inv-c">
+                    <h3 class="inv-title" id="inv-c"><span class="inv-no">C</span> Designing human participation</h3>
+                    <div class="inv-body">
+                        <figure class="branch" aria-labelledby="branch-cap">
+                            <div class="branch-grid">
+                                <p class="bh bh-src"><b>1</b> fragment</p>
+                                <p class="bh bh-cand"><b>10</b> machine readings</p>
+                                <p class="bh bh-kept"><b>2</b> kept by a person</p>
+                                <p class="bh bh-out"><b>1</b> hybrid</p>
+
+                                <div class="b-src"><img src="../image/inferring-elephant/fragments/back.webp" loading="lazy" decoding="async" alt="Back fragment" width="240" height="335"></div>
+                                <svg class="b-wire b-fan" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <path d="M0 50C50 50 50 5 100 5"/><path d="M0 50C50 50 50 15 100 15"/><path d="M0 50C50 50 50 25 100 25"/><path d="M0 50C50 50 50 35 100 35"/><path d="M0 50C50 50 50 45 100 45"/><path d="M0 50C50 50 50 65 100 65"/><path d="M0 50C50 50 50 75 100 75"/><path d="M0 50C50 50 50 85 100 85"/>
+                                    <path class="on" d="M0 50C50 50 50 55 100 55"/><path class="on" d="M0 50C50 50 50 95 100 95"/>
+                                </svg>
+                                <ol class="b-cands" aria-label="The back fragment's ten machine readings, shown without scores">
+                                    <li>African Elephant</li><li>Asian Elephant</li><li>Indian Elephant</li><li>Walrus</li><li>Galapagos Giant Tortoise</li><li class="on">Chinese Rhinocero</li><li>Mirounga</li><li>Geochelone</li><li>Zebra</li><li class="on">Trilobita</li>
+                                </ol>
+                                <svg class="b-wire b-carry" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <path class="on" d="M0 55H100"/><path class="on" d="M0 95H100"/>
+                                </svg>
+                                <div class="b-kept">
+                                    <p class="b-pick" style="--y: 55"><span>Challenger</span> Chinese Rhinocero</p>
+                                    <p class="b-pick" style="--y: 95"><span>Anchor</span> Trilobita</p>
+                                </div>
+                                <svg class="b-wire b-merge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <path class="on" d="M0 55C50 55 50 75 100 75"/><path class="on" d="M0 95C50 95 50 75 100 75"/>
+                                </svg>
+                                <div class="b-out">
+                                    <div class="b-result" style="--y: 75">
+                                        <img src="../image/inferring-elephant/back-80-trilobita-rhinoceros.webp" loading="lazy" decoding="async" alt="The resulting specimen: a rhinoceros armored with trilobite-like plates." width="640" height="550">
+                                        <span class="ratio">80 : 20</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption id="branch-cap"><span class="kind">Reconstruction</span> The back fragment’s actual readings, carried to its 80 : 20 specimen.</figcaption>
+                        </figure>
+
+                        <div class="c-history">
+                            <figure class="evidence">
+                                <img src="../image/inferring-elephant/earlier-build-scored-list.webp" loading="lazy" decoding="async" alt="Screenshot of an earlier web build titled AI Recognition: an elephant-eye photograph beside a numbered list of candidates with confidence bars — Walrus 25.9%, African Elephant 16.0%, Elephant Seal 7.7%, Asian Elephant 4.5%, then Reptile, Iguana, Red-billed Oxpecker and Babirusa near 1%." width="1200" height="528">
+                                <figcaption><span class="kind">Screen capture · 2025 build</span></figcaption>
+                            </figure>
+                            <p class="inv-text">An earlier build ranked the candidates with confidence scores. In informal pilot sessions, attention pooled at the top and bottom of the list, so the final device hides the scores and leaves the choice to the participant’s own judgment.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- D · legibility: the progression, then the rule it produced -->
+                <article class="inv inv--support" aria-labelledby="inv-d">
+                    <h3 class="inv-title" id="inv-d"><span class="inv-no">D</span> Making participation perceptible</h3>
+                    <div class="inv-body">
+                        <p class="inv-text">Early generations, first with Stable Diffusion, drifted between runs, and changing the ratio did not always change the creature. A rule-based morphology schema now spreads the blend across anatomical regions and grades its wording by ratio, so each weight reads as a visibly different animal.</p>
+                        <figure class="code" aria-labelledby="code-cap">
+                            <p class="code-head" id="code-cap">Prompt schema — excerpt <span>ratio = dominant species’ share</span></p>
+                            <dl class="code-body">
+                                <div><dt>ratio 0.8</dt><dd>“predominantly {dominant}-like with softened {secondary} traces”</dd></div>
+                                <div><dt>ratio 0.6</dt><dd>“balanced toward {dominant} while {secondary} details remain evident”</dd></div>
+                                <div><dt>rule</dt><dd>“avoid any full transplantation of heads, limbs, or tails.”<br>“emphasize gradual anatomical fusion, not collage.”</dd></div>
+                            </dl>
+                            <details class="code-more">
+                                <summary>More of the excerpt</summary>
+                                <dl class="code-body">
+                                    <div><dt>ratio 0.5</dt><dd>“a true morphological blend showing equal influence of {dominant} and {secondary}”</dd></div>
+                                    <div><dt>regions</dt><dd>cranial · facial · neck &amp; shoulder · forelimbs · hindlimbs · tail · surface</dd></div>
+                                    <div><dt>style</dt><dd>“render with fine cross-hatching and engraving texture in the manner of a 19th-century zoological etching”</dd></div>
+                                </dl>
+                            </details>
+                        </figure>
+                    </div>
+                </article>
             </section>
 
-            <hr class="rule">
+            <!-- ═══ 03 — THE INSTRUMENT ═══ -->
+            <section class="sec rise" aria-labelledby="inst-h">
+                <div class="sec-head">
+                    <p class="sec-kicker"><span class="n">03</span> The instrument</p>
+                    <h2 id="inst-h">Four movements</h2>
+                </div>
+                <div class="sec-body prose">
+                    <p>One handheld enclosure carries the loop between <span class="key key--h" aria-hidden="true"></span> person and <span class="key key--m" aria-hidden="true"></span> machine.</p>
+                </div>
+                <ol class="movements sec-wide">
+                    <li>
+                        <img src="../image/inferring-elephant/teaser-1.webp" loading="lazy" decoding="async" alt="A hand inserting an elephant-fragment card into the device's scanning slot." width="760" height="506">
+                        <p class="mv"><span class="n">01</span> Scan</p>
+                        <p class="step"><span class="key key--h"><span class="visually-hidden">Person:</span></span> Guess, then insert the card.</p>
+                        <p class="step"><span class="key key--m"><span class="visually-hidden">Machine:</span></span> Ten species return.</p>
+                    </li>
+                    <li>
+                        <img src="../image/inferring-elephant/teaser-2.webp" loading="lazy" decoding="async" alt="A hand turning the device's rotary knob to choose from the species list shown on the small screen." width="760" height="507">
+                        <p class="mv"><span class="n">02</span> Choose</p>
+                        <p class="step"><span class="key key--h"><span class="visually-hidden">Person:</span></span> Keep an Anchor and a Challenger.</p>
+                    </li>
+                    <li>
+                        <img src="../image/inferring-elephant/teaser-3.webp" loading="lazy" decoding="async" alt="A hand adjusting the device's slider to weight the two chosen species against each other." width="760" height="507">
+                        <p class="mv"><span class="n">03</span> Weight</p>
+                        <p class="step"><span class="key key--h"><span class="visually-hidden">Person:</span></span> Set their dominance.</p>
+                        <p class="step"><span class="key key--m"><span class="visually-hidden">Machine:</span></span> A prompt appears on the OLED.</p>
+                    </li>
+                    <li>
+                        <img src="../image/inferring-elephant/teaser-4.webp" loading="lazy" decoding="async" alt="A hand pressing the device's button as a printed hybrid specimen emerges on thermal paper." width="760" height="506">
+                        <p class="mv"><span class="n">04</span> Print</p>
+                        <p class="step"><span class="key key--m"><span class="visually-hidden">Machine:</span></span> The hybrid renders and prints.</p>
+                        <p class="step"><span class="key key--h"><span class="visually-hidden">Person:</span></span> Reflect on the reading.</p>
+                    </li>
+                </ol>
+                <p class="spec sec-wide">Arduino · NFC · rotary encoder · slider · OLED · thermal printer <span aria-hidden="true">→</span> animal recognition API · GPT-5.2 · gpt-image-1</p>
+            </section>
 
-            <!-- ═══ PLATE 03 — COLLECTED SPECIMENS ═══ -->
-            <section class="plate rise">
-                <div class="plate-label">Plate 03 · Collected Specimens</div>
-                <p class="plate-lead">Each print fuses two chosen species at the weight you set. Because the anchor, the challenger, and the balance are all yours, one fragment can resolve into very different creatures — a rhinoceros armored like a trilobite, a zebra surfacing from an elephant seal. None is correct; each is a record of a choice someone made.</p>
+            <!-- ═══ 04 — SPECIMEN ARCHIVE ═══ -->
+            <section class="sec rise" aria-labelledby="arch-h">
+                <div class="sec-head">
+                    <p class="sec-kicker"><span class="n">04</span> Specimen archive</p>
+                    <h2 id="arch-h">Materializing inference</h2>
+                </div>
+                <div class="sec-body prose">
+                    <p>Every specimen starts with the machine’s list and ends with a person’s choice of pair and weight. Three from one back fragment:</p>
+                </div>
 
-                <!-- Archive context first: the pilot table the prints came off -->
-                <div class="archive-context">
-                    <figure class="pilot-figure">
+                <!-- Comparative plate: one fragment, three weights -->
+                <figure class="plate-cmp sec-wide" aria-labelledby="plate-cap">
+                    <ol class="plate-specimens">
+                        <li>
+                            <img src="../image/inferring-elephant/back-80-trilobita-rhinoceros.webp" loading="lazy" decoding="async" alt="Engraving of a hybrid: a rhinoceros body and horned head covered in segmented, trilobite-like armor plates." width="640" height="550">
+                            <p class="prov"><span class="ratio">80 : 20</span> Trilobita + Chinese Rhinocero</p>
+                        </li>
+                        <li>
+                            <img src="../image/inferring-elephant/back-60-geochelone-elephant.webp" loading="lazy" decoding="async" alt="Engraving of a hybrid: an elephant with trunk and tusks carrying a domed tortoise shell on its back." width="640" height="569">
+                            <p class="prov"><span class="ratio">60 : 40</span> Geochelone + Indian Elephant</p>
+                        </li>
+                        <li>
+                            <img src="../image/inferring-elephant/back-30-mirounga-zebra.webp" loading="lazy" decoding="async" alt="Engraving of a hybrid: a zebra-striped horse body with the heavy, blunt head of an elephant seal." width="640" height="589">
+                            <p class="prov"><span class="ratio">30 : 70</span> Mirounga + Zebra</p>
+                        </li>
+                    </ol>
+                    <figcaption id="plate-cap" class="plate-cap">Anchor + Challenger, weighted Anchor : Challenger. Names as returned by the model.</figcaption>
+                </figure>
+
+                <details class="more sec-wide">
+                    <summary>Full plate — three fragments × three weights <span class="more-src">paper, fig. 3</span></summary>
+                    <figure>
+                        <img src="../image/inferring-elephant/plate-fragments-ratios.webp" loading="lazy" decoding="async" alt="Three-by-three plate from the paper. Rows: the back, eye and trunk fragments, each with its machine-generated list of ten candidate species. Columns: hybrids at 80–20, 60–40 and 30–70 Anchor-to-Challenger ratios, each with a generated poetic description. Back: Trilobita + Chinese Rhinocero, Geochelone + Indian Elephant, Mirounga + Zebra. Eye: Cutlassfish + Taihu Pig, Giant Oarfish + Swedish Elkhound, Pug + Wolf Eel. Trunk: Black Vulture + Cobra, Emu + Walrus, Tortoise + Helmeted Guinea Fowl." width="2000" height="1342">
+                    </figure>
+                </details>
+
+                <!-- Why print: the physical record and its borrowed authority -->
+                <div class="print-note sec-wide">
+                    <figure class="pilot">
                         <img src="../image/inferring-elephant/pilot.webp" loading="lazy" decoding="async" alt="Overhead photograph of pilot artifacts: long thermal-paper strips printed with hybrid creatures and text, smaller printed hybrid cards, and scattered black-and-white elephant fragment cards, with part of the device at the lower left." width="1600" height="900">
-                        <figcaption class="cap">Specimens and thermal-paper strips collected during pilot sessions.</figcaption>
+                        <figcaption>Specimens and thermal strips from pilot sessions.</figcaption>
                     </figure>
-                    <div class="observations">
-                        <p class="obs">Given ten readings, most people reached for the <b>surprising</b> one over the plausible one — and described the surprise as engaging, not frustrating.</p>
-                        <p class="obs">An earlier build showed confidence scores; they pulled attention to the top and bottom of the list, so we <b>removed them</b>.</p>
+                    <div class="prose">
+                        <h3 class="minor">Why a printed specimen</h3>
+                        <p>Each result prints once as a nineteenth-century zoological engraving, with no names, scores or provenance. That encyclopedic visual language lends a thinly grounded inference the authority of scientific evidence, and the tension between the two is what the specimens put on view.</p>
                     </div>
-                </div>
-
-                <!-- Then the isolated outputs, each on its own archival mount -->
-                <div class="specimen-grid">
-                    <figure class="specimen sp-1">
-                        <div class="mount"><img src="../image/inferring-elephant/spec-back-trilobita-rhino.webp" loading="lazy" decoding="async" alt="Black-and-white engraving of a hybrid creature: a rhinoceros head and body armored with segmented, trilobite-like plates." width="680" height="566"></div>
-                        <figcaption class="provenance"><span class="frag-tag">Back</span> · <span class="k">anchor</span> Trilobita · <span class="k">challenger</span> Chinese Rhinocero · <span class="k">80:20</span></figcaption>
-                    </figure>
-                    <figure class="specimen sp-2">
-                        <div class="mount"><img src="../image/inferring-elephant/spec-back-mirounga-zebra.webp" loading="lazy" decoding="async" alt="Black-and-white engraving of a hybrid creature: a zebra-striped body carrying a heavy, seal-like head." width="680" height="617"></div>
-                        <figcaption class="provenance"><span class="frag-tag">Back</span> · <span class="k">anchor</span> Mirounga · <span class="k">challenger</span> Zebra · <span class="k">30:70</span></figcaption>
-                    </figure>
-                    <figure class="specimen sp-3">
-                        <div class="mount"><img src="../image/inferring-elephant/spec-eye-oarfish-elkhound.webp" loading="lazy" decoding="async" alt="Black-and-white engraving of a hybrid creature: a dog-like body with a spiny dorsal crest and a long, ribbon-like fish tail." width="680" height="601"></div>
-                        <figcaption class="provenance"><span class="frag-tag">Eye</span> · <span class="k">anchor</span> Giant Oarfish · <span class="k">challenger</span> Swedish Elkhound · <span class="k">60:40</span></figcaption>
-                    </figure>
-                    <figure class="specimen sp-4">
-                        <div class="mount"><img src="../image/inferring-elephant/spec-trunk-emu-walrus.webp" loading="lazy" decoding="async" alt="Black-and-white engraving of a hybrid creature: a bird-like standing body with a walrus head and tusks." width="680" height="610"></div>
-                        <figcaption class="provenance"><span class="frag-tag">Trunk</span> · <span class="k">anchor</span> Emu · <span class="k">challenger</span> Walrus · <span class="k">60:40</span></figcaption>
-                    </figure>
                 </div>
             </section>
 
-            <hr class="rule">
+            <!-- ═══ 05 — REFLECTIONS ═══ -->
+            <section class="sec rise" aria-labelledby="refl-h">
+                <div class="sec-head">
+                    <p class="sec-kicker"><span class="n">05</span> Reflections</p>
+                    <h2 id="refl-h">Hallucination as an interactional condition</h2>
+                </div>
+                <div class="sec-body">
+                    <p class="lede">Machine hallucination is an interactional condition: what an interface lets people see, choose and keep shapes what an inference becomes.</p>
+                    <dl class="contrib">
+                        <div>
+                            <dt>Method</dt>
+                            <dd>Research through design as a way to study hallucination: varying perception, participation and form, and treating the iterations as qualitative evidence.</dd>
+                        </div>
+                        <div>
+                            <dt>Representation</dt>
+                            <dd>Printed specimens as objects for reflection: uncertain inference in the form of evidence, its shared authorship open to question.</dd>
+                        </div>
+                    </dl>
+                    <p class="scope"><span>Scope</span> A demo and design inquiry with informal observations from pilot sessions, 54 survey responses, studio critique and exhibition visitors. “Co-hallucination” names an interaction, without claiming a shared cognitive mechanism.</p>
+                </div>
+            </section>
 
             <!-- ═══ COLOPHON ═══ -->
-            <footer class="colophon">
-                <div class="colophon-title">Colophon</div>
-                <dl class="ledger">
-                    <div><dt>Authors</dt><dd>Zixi Zhang, <span class="me">Gloria Zimu Zhu</span>, Lucius Ruoxuan Hu, and Sang-won Leigh · Cornell University</dd></div>
-                    <div><dt>Exhibition</dt><dd><a href="https://www.machinepoetics.org/2026/02/some-shapes-of-intelligence-in-physical.html" target="_blank" rel="noopener">(Some) Shapes of Intelligence in the Physical World</a> · Jill Stuart Gallery, Cornell</dd></div>
-                    <div><dt>DOI</dt><dd><a href="https://doi.org/10.1145/3830397.3842437" target="_blank" rel="noopener">10.1145/3830397.3842437</a> · forthcoming in the UIST ’26 Adjunct Proceedings</dd></div>
-                </dl>
+            <footer class="colophon" aria-labelledby="colophon-h">
+                <h2 class="colophon-title" id="colophon-h">Colophon</h2>
+                <div class="colophon-ref">
+                    <p><cite>Inferring an Elephant: An LLM-Driven Tangible Interface for Human-AI Co-Hallucination.</cite> ACM UIST Adjunct ’26 · Demo.</p>
+                    <p>Zixi Zhang, <span class="me">Gloria Zimu Zhu</span>, Lucius Ruoxuan Hu, and Sang-won Leigh · Cornell University</p>
+                    <p class="ref-actions">
+                        <a href="https://doi.org/10.1145/3830397.3842437" target="_blank" rel="noopener">doi.org/10.1145/3830397.3842437<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        <button type="button" class="cite-copy" data-cite-copy aria-describedby="acm-citation">Copy citation</button>
+                        <span class="cite-status" data-cite-status role="status" aria-live="polite"></span>
+                    </p>
+                    <!-- ACM Reference Format, verified against Crossref (DOI 10.1145/3830397.3842437) -->
+                    <p class="visually-hidden" id="acm-citation" data-cite-text>Zixi Zhang, Gloria Zimu Zhu, Lucius Ruoxuan Hu, and Sang-won Leigh. 2026. Inferring an Elephant: An LLM-Driven Tangible Interface for Human-AI Co-Hallucination. In Adjunct Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology (UIST Adjunct ’26), November 02–05, 2026, Detroit, MI, USA. ACM, New York, NY, USA, 5 pages. https://doi.org/10.1145/3830397.3842437</p>
+                    <p class="ref-exhibit">Exhibited in <a href="https://www.machinepoetics.org/2026/02/some-shapes-of-intelligence-in-physical.html" target="_blank" rel="noopener">(Some) Shapes of Intelligence in the Physical World<span class="visually-hidden"> (opens in a new tab)</span></a>, Jill Stuart Gallery, Cornell.</p>
+                </div>
                 <div class="record-return">
                     <a href="../index.html#research">
                         <svg class="icon-arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -234,9 +398,51 @@
         } else {
             const io = new IntersectionObserver((entries, obs) => {
                 entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-            }, { threshold: 0.08 });
+            }, { threshold: 0.04 });
             rises.forEach(el => io.observe(el));
         }
+
+        // Copy the ACM citation; falls back to a hidden textarea where the
+        // async Clipboard API is unavailable (older browsers, insecure origins).
+        const citeBtn = document.querySelector('[data-cite-copy]');
+        const citeStatus = document.querySelector('[data-cite-status]');
+        const citeNode = document.querySelector('[data-cite-text]');
+        const citeText = citeNode.textContent.trim();
+        let citeTimer;
+        const copyFallback = () => {
+            const ta = document.createElement('textarea');
+            ta.value = citeText;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            ta.remove();
+            citeBtn.focus();
+            return ok;
+        };
+        citeBtn.addEventListener('click', async () => {
+            let ok;
+            try {
+                // A pending permission prompt can leave writeText unsettled; don't wait on it
+                await Promise.race([
+                    navigator.clipboard.writeText(citeText),
+                    new Promise((_, reject) => setTimeout(reject, 1500))
+                ]);
+                ok = true;
+            } catch {
+                ok = copyFallback();
+            }
+            clearTimeout(citeTimer);
+            if (ok) {
+                citeStatus.textContent = 'Copied';
+                citeTimer = setTimeout(() => { citeStatus.textContent = ''; }, 2400);
+            } else {
+                // Nothing reached the clipboard: show the citation for manual selection
+                citeNode.classList.replace('visually-hidden', 'cite-text');
+                citeStatus.textContent = 'Select the citation below to copy';
+            }
+        });
     </script>
 </body>
 </html>
